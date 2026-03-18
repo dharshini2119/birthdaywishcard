@@ -1,0 +1,186 @@
+<!-- QUIZ SECTION -->
+<section class="quiz-section">
+  <h1 class="quiz-title">💖 Love Quiz 💖</h1>
+  <div class="quiz-box">
+    <h2 id="question">Question here</h2>
+
+    <div id="answers" class="answers"></div>
+
+    
+  </div>
+
+  <div id="resultBox" class="result-box hidden">
+    <h2>💌 Your Score</h2>
+    <p id="scoreText"></p>
+  </div>
+</section>
+
+<style>
+.quiz-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffc0cb, #ffb6d9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.quiz-title {
+  font-size: 2.5rem;
+  color: #ff4d88;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.quiz-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+  animation: slideUp 0.8s ease;
+}
+
+.answers button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #ffe4ec;
+  color: #ff3385;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.answers button:hover {
+  background: #ffb6d9;
+  transform: scale(1.05);
+}
+
+#nextBtn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #ff4d88;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.result-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-top: 20px;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+
+<script>
+const quizData = [
+  {
+    question: "Our love anniversary date? 💕",
+    answers: ["July 30", "June 24", "Aug 15", "Jan 1"],
+    correct: "July 30"
+  },
+  {
+    question: "When did we first meet? 😍",
+    answers: ["2020", "2021", "2022", "2019"],
+    correct: "2021"
+  },
+  {
+    question: "When did you propose me? 💍",
+    answers: ["2021", "2022", "2023", "2020"],
+    correct: "2022"
+  },
+  {
+    question: "Where did we meet? 📍",
+    answers: ["School", "College", "Tuition", "Park"],
+    correct: "Tuition"
+  },
+  {
+    question: "Our first kiss date? 😘",
+    answers: ["June 24", "July 30", "Feb 14", "Dec 25"],
+    correct: "June 24"
+  },
+  {
+    question: "How long we are together? 💞",
+    answers: ["2 years", "3.5 years", "1 year", "4 years"],
+    correct: "3.5 years"
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const resultBox = document.getElementById("resultBox");
+const scoreText = document.getElementById("scoreText");
+
+// 🔔 create message box
+const msg = document.createElement("p");
+msg.style.marginTop = "10px";
+msg.style.fontWeight = "bold";
+msg.style.color = "#ff4d88";
+document.querySelector(".quiz-box").appendChild(msg);
+
+function loadQuestion() {
+  answersEl.innerHTML = "";
+  msg.innerText = "";
+
+  const current = quizData[currentQ];
+  questionEl.innerText = current.question;
+
+  current.answers.forEach(ans => {
+    const btn = document.createElement("button");
+    btn.innerText = ans;
+
+    btn.onclick = () => {
+      if (ans === current.correct) {
+        score++;
+        msg.innerText = "You're correct! 💕 Moving to next...";
+        
+        setTimeout(() => {
+          currentQ++;
+          if (currentQ < quizData.length) {
+            loadQuestion();
+          } else {
+            document.querySelector(".quiz-box").style.display = "none";
+            resultBox.classList.remove("hidden");
+            scoreText.innerText = `You got ${score}/6 correct 💖`;
+          }
+        }, 1200);
+
+      } else {
+        msg.innerText = "Oops! You're wrong 😢 Try again!";
+      }
+    };
+
+    answersEl.appendChild(btn);
+  });
+}
+
+loadQuestion();
+</script>

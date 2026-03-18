@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kavin's Birthday Bash</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Righteous&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body, #app {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Righteous', cursive;
+      overflow: hidden;
+    }
+
+    .retro-bg {
+      background: linear-gradient(135deg, #FFB6D9 0%, #FFC9E3 50%, #FFD9ED 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container-wrapper {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .main-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      color: white;
+      text-shadow: 4px 4px 0px #000, 8px 8px 0px rgba(0,0,0,0.3);
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .age-number {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: clamp(4rem, 15vw, 10rem);
+      font-weight: 900;
+      background: linear-gradient(45deg, #FFD700, #FF1493, #00CED1, #FFD700);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease infinite;
+      margin: 1rem 0;
+      text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .message-box {
+      background: white;
+      border: 6px solid #000;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 600px;
+      margin: 2rem auto;
+      box-shadow: 8px 8px 0px rgba(0,0,0,0.3);
+      transform: rotate(-2deg);
+      animation: wiggle 4s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .message-box p {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: #FF1493;
+      line-height: 1.6;
+    }
+
+    .wishes-section {
+      background: #FFD700;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      justify-items: center;
+    }
+
+    .wish-card {
+      background: linear-gradient(135deg, #FF69B4, #FF1493);
+      border: 4px solid #000;
+      border-radius: 15px;
+      padding: 2rem;
+      max-width: 300px;
+      color: white;
+      font-size: 1.3rem;
+      text-align: center;
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+      transform: rotate(3deg);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .wish-card:hover {
+      transform: rotate(-3deg) scale(1.05);
+      box-shadow: 10px 10px 0px rgba(0,0,0,0.4);
+    }
+
+    .wish-card:nth-child(2) {
+      background: linear-gradient(135deg, #00CED1, #00BFFF);
+      transform: rotate(-3deg);
+    }
+
+    .wish-card:nth-child(2):hover {
+      transform: rotate(3deg) scale(1.05);
+    }
+
+    .wish-card:nth-child(3) {
+      background: linear-gradient(135deg, #FF8C00, #FFD700);
+      transform: rotate(2deg);
+    }
+
+    .wish-card:nth-child(3):hover {
+      transform: rotate(-2deg) scale(1.05);
+    }
+
+    .footer-section {
+      background: #FF1493;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: white;
+      font-size: 1.5rem;
+      text-shadow: 2px 2px 0px #000;
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -100px;
+      width: 40px;
+      height: 50px;
+      border-radius: 50% 50% 50% 0;
+      animation: float 8s ease-in infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { bottom: -100px; opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { bottom: 100vh; opacity: 0; }
+    }
+
+    .balloon:nth-child(1) { left: 10%; background: #FF1493; animation-delay: 0s; animation-duration: 10s; }
+    .balloon:nth-child(2) { left: 20%; background: #FFD700; animation-delay: 1s; animation-duration: 12s; }
+    .balloon:nth-child(3) { left: 30%; background: #00CED1; animation-delay: 2s; animation-duration: 11s; }
+    .balloon:nth-child(4) { left: 40%; background: #FF69B4; animation-delay: 3s; animation-duration: 13s; }
+    .balloon:nth-child(5) { left: 50%; background: #00BFFF; animation-delay: 4s; animation-duration: 10s; }
+    .balloon:nth-child(6) { left: 60%; background: #FFD700; animation-delay: 5s; animation-duration: 12s; }
+    .balloon:nth-child(7) { left: 70%; background: #FF1493; animation-delay: 6s; animation-duration: 11s; }
+    .balloon:nth-child(8) { left: 80%; background: #00CED1; animation-delay: 7s; animation-duration: 13s; }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2rem;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1) translateY(0); opacity: 1; }
+      100% { transform: scale(0) translateY(-100px); opacity: 0; }
+    }
+
+    .cta-button {
+      background: white;
+      color: #FF1493;
+      border: 4px solid #000;
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Righteous', cursive;
+      font-weight: bold;
+      box-shadow: 4px 4px 0px #000;
+      transition: all 0.2s ease;
+      margin-top: 2rem;
+    }
+
+    .cta-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background: #FFD700;
+    }
+
+    .cta-button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #000;
+    }
+
+    /* Gallery Styles */
+    .gallery-page {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #FFB6D9 0%, #FFC9E3 50%, #FFD9ED 100%);
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .back-button {
+      background: white;
+      color: #FF1493;
+      border: 4px solid #000;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Righteous', cursive;
+      font-weight: bold;
+      box-shadow: 4px 4px 0px #000;
+      transition: all 0.2s ease;
+      margin-bottom: 2rem;
+    }
+
+    .back-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background: #FFD700;
+    }
+
+    .gallery-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      color: white;
+      text-shadow: 3px 3px 0px #000;
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .photo-card {
+      background: white;
+      border: 4px solid #000;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      transform: rotate(2deg);
+    }
+
+    .photo-card:hover {
+      transform: rotate(-2deg) scale(1.05);
+      box-shadow: 10px 10px 0px rgba(0,0,0,0.4);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(135deg, #FFD700, #FF69B4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .photo-placeholder:hover {
+      opacity: 0.9;
+    }
+
+    .photo-placeholder span {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .photo-placeholder.has-image {
+      background: no-repeat center / cover;
+    }
+
+    .photo-placeholder.has-image span {
+      display: none;
+    }
+
+    #photoInput {
+      display: none;
+    }
+
+    .photo-caption {
+      padding: 1.5rem;
+      font-family: 'Righteous', cursive;
+      color: #FF1493;
+      text-align: center;
+      font-size: 1rem;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-button-bottom {
+      display: block;
+      margin: 3rem auto;
+      background: white;
+      color: #FF1493;
+      border: 4px solid #000;
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Righteous', cursive;
+      font-weight: bold;
+      box-shadow: 4px 4px 0px #000;
+      transition: all 0.2s ease;
+    }
+
+    .back-button-bottom:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background: #FFD700;
+    }
+    
+    /* Game Page Styles */
+    .game-page {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #FF69B4 0%, #FFB6D9 50%, #FFC9E3 100%);
+    }
+
+    .game-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .game-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      color: white;
+      text-shadow: 3px 3px 0px #000;
+      text-align: center;
+      margin-bottom: 1rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .game-intro {
+      background: white;
+      border: 4px solid #000;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+    }
+
+    .game-intro p {
+      font-size: 1.2rem;
+      color: #FF1493;
+      margin-bottom: 0.5rem;
+      font-family: 'Righteous', cursive;
+    }
+
+    .quiz-subtitle {
+      font-size: 1rem;
+      color: #FF69B4;
+      margin-top: 1rem;
+    }
+
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .quiz-question {
+      background: white;
+      border: 4px solid #000;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .question-number {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.3rem;
+      color: #FF1493;
+      margin-bottom: 0.5rem;
+    }
+
+    .question-text {
+      font-family: 'Righteous', cursive;
+      font-size: 1.3rem;
+      color: #000;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .option-btn {
+      background: #FFD700;
+      border: 3px solid #000;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: 'Righteous', cursive;
+      transition: all 0.3s ease;
+      text-align: left;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+      background: #FF69B4;
+      color: white;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .option-btn.correct {
+      background: #00CED1;
+      color: white;
+      animation: correctPulse 0.6s ease;
+    }
+
+    .option-btn.incorrect {
+      background: #FF6B6B;
+      color: white;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes correctPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .feedback-message {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: 'Righteous', cursive;
+      font-size: 1rem;
+      text-align: center;
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-message.correct {
+      background: #00CED1;
+      color: white;
+      animation: popIn 0.3s ease;
+    }
+
+    .feedback-message.incorrect {
+      background: #FF6B6B;
+      color: white;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .score-board {
+      background: white;
+      border: 6px solid #000;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 10px 10px 0px rgba(0,0,0,0.3);
+      animation: popIn 0.5s ease;
+    }
+
+    .score-board h2 {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 2.5rem;
+      color: #FF1493;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+    }
+
+    .score-text {
+      font-family: 'Righteous', cursive;
+      font-size: 2rem;
+      color: #FFD700;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 0px #000;
+    }
+
+    .score-message {
+      font-family: 'Righteous', cursive;
+      font-size: 1.2rem;
+      color: #FF1493;
+      margin-bottom: 2rem;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .restart-btn, .back-to-gallery-btn {
+      background: white;
+      color: #FF1493;
+      border: 4px solid #000;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Righteous', cursive;
+      font-weight: bold;
+      box-shadow: 4px 4px 0px #000;
+      transition: all 0.2s ease;
+      margin: 0.5rem;
+    }
+
+    .restart-btn:hover, .back-to-gallery-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background: #FFD700;
+    }
+
+    
+      .quiz-link {
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ff85a2, #ffb6d9);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+  transition: all 0.3s ease;
+  
+}
+
+/* Hover effect 💕 */
+.quiz-link:hover {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, #ff6f91, #ff99c8);
+}
+
+/* Click effect */
+.quiz-link:active {
+  transform: scale(0.95);
+}
+    
+    .play-game-btn {
+      display: block;
+      margin: 3rem auto;
+      background: white;
+      color: #FF1493;
+      border: 4px solid #000;
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Righteous', cursive;
+      font-weight: bold;
+      box-shadow: 4px 4px 0px #000;
+      transition: all 0.2s ease;
+    }
+
+    .play-game-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background: #FFD700;
+    }
+
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="app" class="retro-bg">
+   <!-- Hidden file input for photo upload --> <input type="file" id="photoInput" accept="image/*"><!-- Balloons -->
+   <div class="balloon"></div>
+   <div class="balloon"></div>
+   <div class="balloon"></div>
+   <div class="balloon"></div>
+   <div class="balloon"></div>
+   <div class="balloon"></div>
+   <div class="balloon"></div>
+   <div class="balloon"></div><!-- Birthday Page -->
+   <div id="birthdayPage" class="container-wrapper">
+    <!-- Hero Section -->
+    <div class="hero-section">
+     <div class="main-title" id="mainTitle">
+      Happy Birthday!
+     </div>
+     <div class="age-number" id="ageNumber">
+      19
+     </div>
+     <div class="message-box">
+      <p id="birthdayMessage">✨ Happy 19th Birthday Kavin! ✨</p>
+      <p style="font-size: 1rem; color: #FF69B4; margin-top: 0.5rem; font-family: 'Righteous', cursive;">You're officially an adult, but stay young at heart! 💕</p>
+     </div><button class="cta-button" onclick="triggerCelebrate()">✨ Celebrate! ✨</button>
+    </div><!-- Wishes Section -->
+    <div class="wishes-section">
+     <div class="wish-card" id="wish1">
+      🎂 Another year of amazing memories!
+     </div>
+     <div class="wish-card" id="wish2">
+      🌟 Keep shining and being awesome!
+     </div>
+     <div class="wish-card" id="wish3">
+      🎊 Let's make this year unforgettable!
+     </div>
+    </div><!-- Footer Section -->
+    <div class="footer-section">
+     <div>
+      🎈 Make a wish and blow out the candles! 🎈
+     </div>
+    </div>
+   </div><!-- Gallery Page -->
+   <div id="galleryPage" class="gallery-page" style="display: none;">
+    <div class="gallery-container">
+     <button class="back-button" onclick="goBack()">← Back</button>
+     <h1 class="gallery-title" id="galleryTitle">Our Beautiful Memories</h1>
+     <div class="photo-grid">
+
+      <div class="photo-card">
+       <div class="photo-placeholder" id="photo1" >
+        <img src="DD.jpeg" class="photo-img">
+       </div>
+        <span>📷</span>
+       </div>
+       
+      
+      <div class="photo-card">
+       <div class="photo-placeholder" id="photo2" >
+        <img src="DDD2.jpeg" alt="">
+       </div>
+        <span>📷</span>
+       </div>
+      
+      
+      <div class="photo-card">
+       <div class="photo-placeholder" id="photo3" >
+        <img src="DDDD.jpeg" alt="">
+       </div>
+        <span>📷</span>
+       </div>
+       
+      <div class="photo-card">
+       <div class="photo-placeholder" id="photo4" >
+        <img src="WhatsApp Image 2026-03-18 at 2.56.19 PM.jpeg" alt="">
+       </div>
+        <span>📷</span>
+       </div>
+       
+      
+      <div class="photo-card">
+       <div class="photo-placeholder" id="photo5" >
+        <img src="WhatsApp Image 2026-03-18 at 2.56.20 PM (1).jpeg" alt="">
+       </div>
+        <span>📷</span>
+       </div>
+       
+      
+      <div class="photo-card">
+       <div class="photo-placeholder" id="photo6" >
+        <img src="WhatsApp Image 2026-03-18 at 2.56.20 PM (2).jpeg" alt="">
+       </div>
+        <span>📷</span>
+       </div>
+       
+      </div>
+     </div>
+     <center>
+     <a href="quiz.html">
+      <button style="color: #0c0b0c; border: #000; width: auto;">🎮 Let's Play a Game! 🎮</button>
+     </a>
+     </center>
+   </div>
+  </div>
+  <script>
+    let currentPhoto = null;
+
+    function uploadPhoto(photoNum) {
+      currentPhoto = photoNum;
+      document.getElementById('photoInput').click();
+    }
+
+    document.getElementById('photoInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file && currentPhoto) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const photoElement = document.getElementById('photo' + currentPhoto);
+          photoElement.style.backgroundImage = `url('${event.target.result}')`;
+          photoElement.classList.add('has-image');
+        };
+        reader.readAsDataURL(file);
+        // Reset input
+        e.target.value = '';
+      }
+    });
+
+    // Initialize Element SDK
+    const defaultConfig = {
+      main_title: "Happy Birthday!",
+      birthday_message: "🎉 Hey Kavin! Today is YOUR day! 🎉",
+      age_display: "19",
+      wish_1: "🎂 Another year of amazing memories!",
+      wish_2: "🌟 Keep shining and being awesome!",
+      wish_3: "🎊 Let's make this year unforgettable!",
+      gallery_title: "Our Beautiful Memories",
+      photo_1_caption: "Your memory here...",
+      photo_2_caption: "Your memory here...",
+      photo_3_caption: "Your memory here...",
+      photo_4_caption: "Your memory here...",
+      photo_5_caption: "Your memory here...",
+      photo_6_caption: "Your memory here...",
+      game_title: "💕 Our Love Quiz 💕",
+      q1_question: "When is our love anniversary?",
+      q2_question: "How long have we been together?",
+      q3_question: "When was our first kiss?",
+      q4_question: "What year did we first meet?",
+      q5_question: "When did I propose to you?"
+    };
+
+    let config = { ...defaultConfig };
+
+   
+    let currentQuestion = 0;
+    let score = 0;
+    let quizStarted = false;
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (newConfig) => {
+        config = newConfig;
+        document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+        document.getElementById('birthdayMessage').textContent = config.birthday_message || defaultConfig.birthday_message;
+        document.getElementById('ageNumber').textContent = config.age_display || defaultConfig.age_display;
+        document.getElementById('wish1').textContent = config.wish_1 || defaultConfig.wish_1;
+        document.getElementById('wish2').textContent = config.wish_2 || defaultConfig.wish_2;
+        document.getElementById('wish3').textContent = config.wish_3 || defaultConfig.wish_3;
+        document.getElementById('galleryTitle').textContent = config.gallery_title || defaultConfig.gallery_title;
+        document.getElementById('caption1').textContent = config.photo_1_caption || defaultConfig.photo_1_caption;
+        document.getElementById('caption2').textContent = config.photo_2_caption || defaultConfig.photo_2_caption;
+        document.getElementById('caption3').textContent = config.photo_3_caption || defaultConfig.photo_3_caption;
+        document.getElementById('caption4').textContent = config.photo_4_caption || defaultConfig.photo_4_caption;
+        document.getElementById('caption5').textContent = config.photo_5_caption || defaultConfig.photo_5_caption;
+        document.getElementById('caption6').textContent = config.photo_6_caption || defaultConfig.photo_6_caption;
+        document.getElementById('gameTitle').textContent = config.game_title || defaultConfig.game_title;
+      },
+      mapToCapabilities: () => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: () => new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["birthday_message", config.birthday_message || defaultConfig.birthday_message],
+        ["age_display", config.age_display || defaultConfig.age_display],
+        ["wish_1", config.wish_1 || defaultConfig.wish_1],
+        ["wish_2", config.wish_2 || defaultConfig.wish_2],
+        ["wish_3", config.wish_3 || defaultConfig.wish_3],
+        ["gallery_title", config.gallery_title || defaultConfig.gallery_title],
+        ["photo_1_caption", config.photo_1_caption || defaultConfig.photo_1_caption],
+        ["photo_2_caption", config.photo_2_caption || defaultConfig.photo_2_caption],
+        ["photo_3_caption", config.photo_3_caption || defaultConfig.photo_3_caption],
+        ["photo_4_caption", config.photo_4_caption || defaultConfig.photo_4_caption],
+        ["photo_5_caption", config.photo_5_caption || defaultConfig.photo_5_caption],
+        ["photo_6_caption", config.photo_6_caption || defaultConfig.photo_6_caption],
+        ["game_title", config.game_title || defaultConfig.game_title],
+        ["q1_question", config.q1_question || defaultConfig.q1_question],
+        ["q2_question", config.q2_question || defaultConfig.q2_question],
+        ["q3_question", config.q3_question || defaultConfig.q3_question],
+        ["q4_question", config.q4_question || defaultConfig.q4_question],
+        ["q5_question", config.q5_question || defaultConfig.q5_question]
+      ])
+    });
+
+    // Navigation functions
+    function triggerCelebrate() {
+      triggerConfetti();
+      setTimeout(() => {
+        goToGallery();
+      }, 500);
+    }
+
+    function goToGallery() {
+      document.getElementById('birthdayPage').style.display = 'none';
+      document.getElementById('galleryPage').style.display = 'block';
+      document.getElementById('gamePage').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+    function goToGame() {
+      document.getElementById('birthdayPage').style.display = 'none';
+      document.getElementById('galleryPage').style.display = 'none';
+      document.getElementById('gamePage').style.display = 'block';
+      if (!quizStarted) {
+        loadQuiz();
+        quizStarted = true;
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      document.getElementById('birthdayPage').style.display = 'flex';
+      document.getElementById('galleryPage').style.display = 'none';
+      document.getElementById('gamePage').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+  // Quiz Functions
+    function loadQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    
+
+    
+
+    
+
+    
+    // Confetti effect
+    function triggerConfetti() {
+      const colors = ['#FF1493', '#FFD700', '#00CED1', '#FF69B4', '#00BFFF', '#FF8C00'];
+      const emojis = ['🎉', '🎊', '🎈', '🎂', '🎁', '⭐', '✨', '🌟'];
+
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animation = `pop ${2 + Math.random() * 1}s ease-out forwards`;
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+
+      // Emoji burst
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.top = Math.random() * 100 + 'vh';
+        particle.style.animation = `pop ${2 + Math.random() * 1.5}s ease-out forwards`;
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 3500);
+      }
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de22f5db40f7f81',t:'MTc3MzgxNTM4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
